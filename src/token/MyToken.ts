@@ -14,28 +14,21 @@ import {
 export class MyToken extends OP20 {
     public constructor() {
         super();
-
-        // IMPORTANT. THIS WILL RUN EVERYTIME THE CONTRACT IS INTERACTED WITH. FOR SPECIFIC INITIALIZATION, USE "onDeployment" METHOD.
     }
 
-    // "solidityLikeConstructor" This is a solidity-like constructor. This method will only run once when the contract is deployed.
     public override onDeployment(_calldata: Calldata): void {
-        const maxSupply: u256 = u256.fromString('1000000000000000000000000000'); // Your max supply. (Here, 1 billion tokens)
-        const decimals: u8 = 18; // Your decimals.
-        const name: string = 'Test'; // Your token name.
-        const symbol: string = 'TEST'; // Your token symbol.
+        const maxSupply: u256 = u256.fromString('1000000000000000000000000000');
+        const decimals: u8 = 18;
+        const name: string = 'BangladeshCoin';
+        const symbol: string = 'BDC';
 
         this.instantiate(new OP20InitParameters(maxSupply, decimals, name, symbol));
 
-        // Add your logic here. Eg, minting the initial supply:
-        // this._mint(Blockchain.tx.origin, maxSupply);
+        this._mint(Blockchain.tx.origin, maxSupply);
     }
 
-    // "onUpdate" This method will run when the contract is UPDATED (REDEPLOYED).
     public override onUpdate(_calldata: Calldata): void {
         super.onUpdate(_calldata);
-
-        // Add your logic here. If you want to REDEPLOY YOUR CONTRACT, this will be called as the "onDeployment of the new contract".
     }
 
     @method(
@@ -58,11 +51,6 @@ export class MyToken extends OP20 {
         return new BytesWriter(0);
     }
 
-    /**
-     * Mints tokens to the specified addresses.
-     *
-     * @param calldata Calldata containing an `AddressMap<Address, u256>` to mint to.
-     */
     @method({
         name: 'addressAndAmount',
         type: ABIDataTypes.ADDRESS_UINT256_TUPLE,
